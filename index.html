@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小林塾フォーム営業代行</title>
+<meta name="description" content="問い合わせフォーム営業の送信代行。業種と地域を伝えるだけで、リスト作成・営業文面づくり・送信まで。送信できた分だけ1通15円（税別）。有限会社小林塾。">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 1カラムの帳票型LP。カードは同じ高さ・同じ並び。主ボタンは「申し込む」1種類で申込フォームへ */
+:root{
+  --bg:#ffffff; --tint:#f2f6f5; --ink:#1c2422; --muted:#5b6865; --line:#dde5e3;
+  --accent:#0b6b5c; --accent-ink:#ffffff; --accent-soft:#e3f1ee;
+  --hot:#d9480f; --hot-ink:#ffffff; --hot-soft:#fff0e6;
+  --ok:#147a4a; --ok-soft:#e4f4ea; --ng:#a8322a; --ng-soft:#f9e6e3;
+  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --tint:#18211f; --ink:#e6eeec; --muted:#9fb0ac; --line:#2b3835;
+  --accent:#4fc2ad; --accent-ink:#0d1513; --accent-soft:#16302b;
+  --hot:#ff8a4c; --hot-ink:#1a0d05; --hot-soft:#3a2216;
+  --ok:#62d29a; --ok-soft:#16321f; --ng:#ff8c82; --ng-soft:#3b1d1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --tint:#18211f; --ink:#e6eeec; --muted:#9fb0ac; --line:#2b3835;
+  --accent:#4fc2ad; --accent-ink:#0d1513; --accent-soft:#16302b;
+  --hot:#ff8a4c; --hot-ink:#1a0d05; --hot-soft:#3a2216;
+  --ok:#62d29a; --ok-soft:#16321f; --ng:#ff8c82; --ng-soft:#3b1d1a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+.tint{background:var(--tint)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.4;margin:0}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:900}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.sec-head{display:grid;gap:6px;margin-bottom:28px}
+.note{font-size:.8rem;color:var(--muted);line-height:1.7}
+.num{font-variant-numeric:tabular-nums}
+
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.brand{font-family:var(--f-display);font-weight:900}
+.brand small{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.75rem;margin-left:8px}
+nav.top ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:.88rem}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+@media (max-width:720px){nav.top ul{display:none}}
+
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--hot);color:var(--hot-ink);font-family:var(--f-display);font-weight:900;font-size:1.15rem;padding:16px 32px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--hot) 60%,#000)}
+.cta:hover{filter:brightness(1.06)}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--hot) 60%,#000)}
+.cta .arw{font-size:1.2rem}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.cta-side{font-weight:700;font-size:.95rem}
+.cta-side em{font-style:normal;color:var(--hot)}
+
+/* hero */
+.hero{padding-block:52px 44px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:900;max-width:19em}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin-top:16px;color:var(--muted);max-width:36em}
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+@media (max-width:640px){.reasons{grid-template-columns:1fr}}
+.reason{background:var(--tint);border-radius:8px;padding:18px;display:grid;grid-template-rows:auto auto 1fr;gap:6px}
+.reason .k{font-size:.8rem;font-weight:700;color:var(--muted)}
+.reason .v{font-family:var(--f-display);font-weight:900;font-size:1.7rem;line-height:1.2;white-space:nowrap}
+.reason .v small{font-size:.8rem;font-weight:500;color:var(--muted);margin-left:4px}
+.reason p{font-size:.85rem;color:var(--muted);line-height:1.6}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-template-rows:auto auto auto 1fr}
+.plan{grid-row:span 4;display:grid;grid-template-rows:subgrid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px}
+@media (max-width:860px){.plans{grid-template-columns:1fr;grid-template-rows:none}.plan{grid-row:auto;grid-template-rows:none}}
+.plan .label{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan .price{font-family:var(--f-display);font-weight:900;font-size:2.1rem;line-height:1.15}
+.plan .price small{font-size:.85rem;font-weight:500;color:var(--muted);margin-left:4px}
+.plan .sub{font-size:.85rem;color:var(--muted)}
+.plan ul{margin:0;padding-left:1.1em;font-size:.9rem;color:var(--muted);display:grid;gap:4px;align-content:start}
+.plan.feature{border:3px solid var(--hot);background:var(--hot-soft);position:relative}
+.now{background:var(--hot);color:var(--hot-ink);font-size:.95rem;font-weight:900;padding:4px 14px;border-radius:999px;letter-spacing:.06em}
+.plan.feature .price{color:var(--hot);font-size:2.4rem}
+.plan.feature .sub{font-weight:700;color:var(--ink)}
+.save{display:inline-block;background:var(--hot);color:var(--hot-ink);font-weight:900;padding:0 8px;border-radius:4px;margin-left:4px}
+.was{text-decoration:line-through}
+.rules{margin-top:22px;display:grid;gap:4px}
+
+/* compare */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.cmp{width:100%;border-collapse:collapse;font-size:.9rem;min-width:620px;table-layout:fixed}
+.cmp col.h{width:18%}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-family:var(--f-display);background:var(--tint)}
+.cmp thead th.us{background:var(--accent);color:var(--accent-ink)}
+.cmp td.us{background:var(--accent-soft);font-weight:700}
+.cmp tbody th{font-weight:500;color:var(--muted)}
+.cmp tr:last-child>*{border-bottom:0}
+
+/* count */
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.count{grid-template-columns:1fr}}
+.count div{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-rows:auto 1fr;gap:10px;background:var(--bg)}
+.count p{font-size:.88rem;color:var(--muted)}
+.st{justify-self:start;display:inline-block;padding:3px 10px;border-radius:4px;font-size:.8rem;font-weight:700}
+.st.ok{background:var(--ok-soft);color:var(--ok)}
+.st.ng{background:var(--ng-soft);color:var(--ng)}
+.log{margin:20px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.log-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.log-scroll{overflow-x:auto}
+.log table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:520px}
+.log th,.log td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.log th{font-size:.75rem;color:var(--muted);font-weight:500}
+.log td.mono{font-family:var(--f-mono);color:var(--muted)}
+.log tr:last-child td{border-bottom:0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+@media (max-width:760px){.flow{grid-template-columns:1fr}}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;grid-template-rows:auto auto 1fr;gap:8px;counter-increment:s}
+.step::before{content:"STEP " counter(s);font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:var(--accent)}
+.step p{font-size:.9rem;color:var(--muted)}
+
+/* faq */
+.faq{display:grid;gap:10px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 18px;background:var(--bg)}
+summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";font-family:var(--f-mono);font-weight:500;color:var(--accent)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .a{padding:14px 0 18px;color:var(--muted);font-size:.92rem}
+
+/* form */
+.apply{background:var(--bg);border:2px solid var(--accent);border-radius:12px;padding:clamp(18px,4vw,32px);display:grid;gap:22px}
+.fg{display:grid;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.fg legend,.fg>label.t{font-weight:700;font-size:.95rem;padding:0;margin-bottom:2px}
+.req{display:inline-block;background:var(--hot);color:var(--hot-ink);font-size:.7rem;font-weight:700;padding:0 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.opt{display:inline-block;background:var(--tint);color:var(--muted);font-size:.7rem;font-weight:700;padding:0 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:600px){.choices{grid-template-columns:1fr}}
+.choice{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--bg)}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice input{margin-top:6px;accent-color:var(--accent)}
+.choice b{display:block}
+.choice small{color:var(--muted);font-size:.8rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.agree input{margin-top:6px;accent-color:var(--accent)}
+.err{color:var(--ng);font-size:.85rem;font-weight:700}
+.result{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--tint);display:grid;gap:12px}
+.result pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--f-body);font-size:.88rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;max-height:320px;overflow:auto}
+.ct-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ct-val{font-family:var(--f-mono);font-size:1.05rem;user-select:all;word-break:break-all}
+.btn2{background:var(--bg);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:var(--f-body);text-decoration:none;display:inline-block}
+.contact-alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:700px){.contact-alt{grid-template-columns:1fr}}
+.contact-alt div{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:6px;background:var(--bg)}
+
+/* terms */
+.terms{font-size:.85rem;color:var(--muted)}
+.terms ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.terms b{color:var(--ink)}
+footer{padding-block:28px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+footer dt{font-weight:700;color:var(--ink)}
+footer dd{margin:0}
+
+/* hero右上の縦長ショート動画枠 */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.short{max-width:300px;margin-inline:auto}}
+.short{margin:0;width:100%}
+.short-frame{aspect-ratio:9/16;width:100%;max-width:100%;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 55%,var(--hot)) 100%);box-shadow:0 12px 30px color-mix(in srgb,var(--ink) 18%,transparent);position:relative}
+.short-frame video,.short-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.short-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;color:#fff;padding:20px}
+.short-ph b{font-family:var(--f-display);font-size:1.25rem;line-height:1.4}
+.short-ph small{opacity:.85;font-size:.8rem}
+.play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.22);position:relative}
+.play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+
+/* グループのバナー */
+.group-band{padding-block:40px}
+.banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.banners{grid-template-columns:1fr}}
+.bn{position:relative;display:grid;gap:6px;padding:24px 56px 24px 24px;border-radius:12px;text-decoration:none;color:#fff;min-height:140px;align-content:center}
+.bn-drama{background:#8a2558}
+.bn-hoken{background:#123f73}
+.bn-k{font-size:.9rem;font-weight:700;letter-spacing:.04em;color:#fff}
+.bn-t{font-family:var(--f-display);font-weight:900;font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.4;color:#fff}
+.bn-s{font-size:.95rem;font-weight:500;color:#fff}
+.bn-go{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:1.2rem}
+.bn:hover{filter:brightness(1.07)}
+</style>
+
+</head>
+<body>
+<nav class="top" aria-label="ページ内">
+  <div class="wrap">
+    <div class="brand">フォーム営業代行<small>有限会社小林塾</small></div>
+    <ul>
+      <li><a href="#price">料金</a></li>
+      <li><a href="#compare">他社との違い</a></li>
+      <li><a href="#flow">ご依頼の流れ</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#apply">お申し込み</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+    <p class="eyebrow" style="display:inline-block;font-family:var(--f-display);font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:900;letter-spacing:.04em;background:var(--accent-soft);padding:6px 14px;border-radius:6px;margin-bottom:12px">問い合わせフォーム営業の送信代行</p>
+    <h1>営業先へのアプローチ、<span>明日から何千件も。</span></h1>
+    <p class="lead" style="color:var(--ink);font-weight:700;font-size:1.15rem">入力にかけていた時間を、商談に有効活用できます。</p>
+    <p class="lead">業種と地域※1を伝えるだけ。送り先リストを集め、営業文面を作り、各社の問い合わせフォームに送信して、結果を一覧でお渡しします。お支払いは送信できた分だけです。</p>
+    <div class="reasons">
+      <div class="reason"><span class="k">料金</span><span class="v num">15円<small>/通（税別）</small></span><p>送信できた分だけ。リスト作成・文面づくり込み</p></div>
+      <div class="reason"><span class="k">処理件数</span><span class="v num">2,000〜5,000<small>件/日</small></span><p>1日あたりの目安。1万通でも数日で送り切ります</p></div>
+      <div class="reason"><span class="k">送った後まで</span><span class="v">文面・動画・LP</span><p>反応を取る仕組みまでまるごと作れます</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdV3fsU7ls-rGuNvP-C7sMHq5H0QeetWLRA2cxcJNOW8YQDkw/viewform" target="_blank" rel="noopener">今すぐ申し込む<span class="arw" aria-hidden="true">→</span></a>
+      <span class="cta-side">送信完了<em>300通</em>から。<em>文面づくりは無料</em>です</span>
+    </div>
+    <p class="note" style="margin-top:14px">※1 地域は都道府県単位でご指定いただけます。</p>
+  </div>
+      <figure class="short" aria-label="30秒でわかるフォーム営業代行（動画）">
+        <div class="short-frame" id="shortFrame">
+          <div class="short-ph">
+            <span class="play" aria-hidden="true"></span>
+            <b>30秒でわかる<br>フォーム営業代行</b>
+            <small>動画は準備中です</small>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section id="price" class="tint">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">料金</p><h2>送信できた分だけ、1通単位でお支払い</h2></div>
+    <div class="plans">
+      <div class="plan">
+        <span class="label">送信代行（当社がリストを集める）</span>
+        <span class="price num">15円<small>/通（税別）</small></span>
+        <span class="sub">業種・地域を指定するだけ</span>
+        <ul><li>送り先リストの作成込み</li><li>営業文面づくり込み※2</li><li>送信結果一覧をお渡し</li></ul>
+      </div>
+      <div class="plan">
+        <span class="label">送信代行（リストを持ち込む）</span>
+        <span class="price num">10円<small>/通（税別）</small></span>
+        <span class="sub">お手持ちのリストに送信</span>
+        <ul><li>ホームページかフォームのアドレスがあれば対応</li><li>営業文面づくり込み※2</li><li>送信結果一覧をお渡し</li></ul>
+      </div>
+      <div class="plan feature">
+        <span class="label"><span class="now">今だけ</span>まるごとパック</span>
+        <span class="price num">98,000円<small>（税別）</small></span>
+        <span class="sub">定価 <span class="was num">198,000円（税別）</span><span class="save">10万円引き</span></span>
+        <ul><li>業種別の営業文面づくり</li><li>文面の一番上に置く見本動画</li><li>受け皿になるLP（ランディングページ）</li><li>送信完了3,000通※3</li></ul>
+      </div>
+    </div>
+    <div class="rules note">
+      <p>※2 送信先フォームの文字数の上限に入りきらない場合は、内容を変えずに文面を短くして送ることがあります。</p>
+      <p>※3 3,000通に届くまで、同じ業種・近い地域の送り先を追加して送ります。それでも届かない場合は、不足1通につき15円（税別）を返金します。</p>
+      <p style="font-size:.95rem;color:var(--ink);font-weight:700">まるごとパックの見本動画・LPの作例は、当社のAIショートドラマ制作のページでご覧いただけます。→ <a href="https://drama.lasalle2023.com/?src=eigyo" target="_blank" rel="noopener" style="color:var(--accent)">小林塾 AIショートドラマ制作</a></p>
+      <p>※4 ご依頼は送信完了300通から承ります。初回は前金でお願いしており、ご入金を確認してから送信を始めます。</p>
+    </div>
+    <div class="cta-row"><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdV3fsU7ls-rGuNvP-C7sMHq5H0QeetWLRA2cxcJNOW8YQDkw/viewform" target="_blank" rel="noopener">今すぐ申し込む<span class="arw" aria-hidden="true">→</span></a><span class="cta-side">まるごとパックは<em>今だけ98,000円（税別）</em></span></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">他社との違い</p><h2>送るだけで終わらせません</h2></div>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <colgroup><col class="h"><col><col><col></colgroup>
+        <thead><tr><th></th><th class="us">当社</th><th>一般的な送信代行</th><th>自分で使うツール</th></tr></thead>
+        <tbody>
+          <tr><th>送り先リスト</th><td class="us">当社が集める／持ち込みも可</td><td>業者によって異なる</td><td>自分で用意、またはツールのデータ</td></tr>
+          <tr><th>営業文面</th><td class="us">無料で作成</td><td>お客さまが用意、または有料</td><td>自分で用意</td></tr>
+          <tr><th>料金の数え方</th><td class="us">送信完了分のみ</td><td>送信完了分のみ、または送った分すべて</td><td>月額や送信件数</td></tr>
+          <tr><th>見本動画・LP</th><td class="us">作れる（まるごとパック）</td><td>ほとんどない</td><td>自分で用意</td></tr>
+          <tr><th>結果</th><td class="us">送信結果一覧（内容つき）</td><td>業者によって異なる</td><td>管理画面で確認</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">※5 一般的な送信代行・ツールの内容は、公開されている各社の案内をもとにした当社のまとめです（2026年11月時点）。</p>
+  </div>
+</section>
+
+<section id="count" class="tint">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">送信完了の数え方</p><h2>請求するのは「送信完了」だけ</h2></div>
+    <div class="count">
+      <div><span class="st ok">送信完了（お礼画面あり）</span><p>送信後に「お問い合わせありがとうございました」などの画面が出たもの。<b>請求対象です。</b></p></div>
+      <div><span class="st ok">送信完了（お礼画面なし）</span><p>送信ボタンを押してエラーが出なかったもの。お礼画面を出さずにトップへ戻るフォームも多くあります。<b>請求対象です。</b></p></div>
+      <div><span class="st ng">送信できず</span><p>画像認証で止まった、エラーが出た、フォームがない、営業お断りの記載がある、など。<b>請求しません。</b></p></div>
+    </div>
+    <figure class="log" aria-label="送信結果一覧の見本">
+      <div class="log-head"><span>送信結果一覧（見本）</span><span>請求対象：送信完了 3件</span></div>
+      <div class="log-scroll">
+      <table>
+        <thead><tr><th>No.</th><th>会社名</th><th>結果</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">0001</td><td>株式会社サンプル制作</td><td><span class="st ok">送信完了</span></td><td>お礼画面あり</td></tr>
+          <tr><td class="mono">0002</td><td>見本人材サービス株式会社</td><td><span class="st ok">送信完了</span></td><td>お礼画面なし</td></tr>
+          <tr><td class="mono">0003</td><td>例示広告合同会社</td><td><span class="st ng">送信できず</span></td><td>画像認証あり</td></tr>
+          <tr><td class="mono">0004</td><td>株式会社テストウェブ</td><td><span class="st ng">送信できず</span></td><td>営業お断りの記載</td></tr>
+          <tr><td class="mono">0005</td><td>サンプルデザイン事務所</td><td><span class="st ok">送信完了</span></td><td>お礼画面あり</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">ご依頼の流れ</p><h2>3ステップで送信が始まります</h2></div>
+    <div class="flow">
+      <div class="step"><h3>フォームで申し込む</h3><p>業種・地域・通数・プランを選んで送るだけ。文面がなくても大丈夫です。</p></div>
+      <div class="step"><h3>文面の確認・前金のお支払い</h3><p>お申し込みの翌々営業日までに、当社が作った文面とお見積りをお送りします。初回はご入金を確認してから始めます。</p></div>
+      <div class="step"><h3>送信・結果一覧のお渡し</h3><p>送信が終わったら、会社名・アドレス・結果・内容をまとめた一覧をお渡しします。</p></div>
+    </div>
+    <div class="cta-row"><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdV3fsU7ls-rGuNvP-C7sMHq5H0QeetWLRA2cxcJNOW8YQDkw/viewform" target="_blank" rel="noopener">今すぐ申し込む<span class="arw" aria-hidden="true">→</span></a><span class="cta-side">入力は<em>約2分</em></span></div>
+  </div>
+</section>
+
+<section id="faq" class="tint">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">よくある質問</p><h2>お申し込みの前によく聞かれること</h2></div>
+    <div class="faq">
+      <details><summary>どういう所から送り先のリストを集めるのですか？</summary><div class="a">インターネット上で公開されている会社のホームページから、ご指定の業種・地域に合う会社を集め、問い合わせフォームのある先を選びます。電話番号とホームページのアドレスで重複を除きます。</div></details>
+      <details><summary>どういう所に送りますか？送らない所はありますか？</summary><div class="a">ご指定の業種・地域の会社の問い合わせフォームに送ります。フォームに「営業のご連絡はお断り」などの記載がある先、画像認証のある先には送りません。</div></details>
+      <details><summary>他の送信代行と何が違いますか？</summary><div class="a">リスト集め・文面づくり・送信までまとめて引き受けます。形の違うフォームにも合わせて入力するので、送れる先が多くなります。まるごとパックなら見本動画とLPまで作り、送った後の反応を取る仕組みまでお任せいただけます。</div></details>
+      <details><summary>自社のリストを使ってもらえますか？</summary><div class="a">はい。お持ちのリストに送る場合は1通10円（税別）です。会社のホームページか問い合わせフォームのアドレスがあれば対応します。</div></details>
+      <details><summary>営業文面は自分で用意するのですか？</summary><div class="a">どのプランも当社が無料でお作りします。お手持ちの文面があればそのまま使うこともできます。フォームの文字数の上限に入りきらない場合は、内容を変えずに短くして送ることがあります。</div></details>
+      <details><summary>お礼画面が出ないフォームは、どう数えますか？</summary><div class="a">送信ボタンを押してエラーが出なかったものは「送信完了（お礼画面なし）」として数え、請求対象になります。お礼画面を出さずにトップページへ戻るフォームも多くあるためです。一覧では「お礼画面あり」「お礼画面なし」を分けて書きます。</div></details>
+      <details><summary>結果はどんな形でもらえますか？</summary><div class="a">会社名・ホームページ・フォームのアドレス・結果・内容をまとめた一覧（Excelまたはスプレッドシート）でお渡しします。使い終わったリストもお手元に残ります。</div></details>
+      <details><summary>支払い方法は？</summary><div class="a">初回は前金でお願いしております。ご入金を確認してから送信を始めます。2回目以降のお支払い方法はご相談ください。</div></details>
+      <details><summary>送った相手から「停止」の連絡が来たらどうなりますか？</summary><div class="a">営業文面に配信停止の案内を入れます。停止のご連絡があった先は、以後そのお客さまの送り先から外します。</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">お申し込み</p><h2>選んで送るだけ。文面づくりから始めます。</h2></div>
+    <div class="apply">
+      <div class="fg">
+        <h3>お申し込みフォーム（約2分）</h3>
+        <p class="note">プラン・業種・地域（都道府県）・通数・営業文面の有無・会社名・ご担当者名・連絡先をご入力ください。ご利用条件・免責事項への同意をお願いします。</p>
+      </div>
+      <ul style="margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:.92rem;color:var(--muted)">
+        <li>送信代行（当社がリストを集める）1通15円（税別）</li>
+        <li>送信代行（リストを持ち込む）1通10円（税別）</li>
+        <li>まるごとパック【今だけ】98,000円（税別）</li>
+      </ul>
+      <div><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdV3fsU7ls-rGuNvP-C7sMHq5H0QeetWLRA2cxcJNOW8YQDkw/viewform" target="_blank" rel="noopener">申し込みフォームを開く<span class="arw" aria-hidden="true">→</span></a></div>
+      <p class="note">お申し込みの翌々営業日までに、営業文面とお見積りをメールでお送りします。</p>
+    </div>
+
+    <div class="contact-alt">
+      <div><span class="note">お電話でのご相談</span><div class="ct-line"><span class="ct-val" id="telNo">050-3696-4531</span><button class="btn2" type="button" data-copy="telNo">番号をコピー</button></div></div>
+      <div><span class="note">メールでのご相談</span><div class="ct-line"><span class="ct-val" id="mailNo">info@kobayashijuku.co.jp</span><button class="btn2" type="button" data-copy="mailNo">アドレスをコピー</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="group-band">
+  <div class="wrap">
+    <div class="banners">
+      <a class="bn bn-drama" href="https://drama.lasalle2023.com/?src=eigyo" target="_blank" rel="noopener">
+        <span class="bn-k">小林塾 AIショートドラマ制作</span>
+        <span class="bn-t">ショートドラマ・見本動画をご希望の方はこちら</span>
+        <span class="bn-s">生徒募集・採用・商品紹介の30秒ドラマ、LP制作まで</span>
+        <span class="bn-go" aria-hidden="true">→</span>
+      </a>
+      <a class="bn bn-hoken" href="https://hoken.lasalle2023.com/?src=eigyo" target="_blank" rel="noopener">
+        <span class="bn-k">ラサール＆パートナーズ</span>
+        <span class="bn-t">保険のご相談はこちら</span>
+        <span class="bn-s">保険証券の無料チェック・法人の保険・サイバー保険</span>
+        <span class="bn-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="terms" class="tint">
+  <div class="wrap terms">
+    <div class="sec-head"><p class="eyebrow">ご利用条件・免責事項</p><h2 style="color:var(--ink)">お申し込みの前にご確認ください</h2></div>
+    <ol>
+      <li><b>サービスの内容</b>　当社は、お客さまのご依頼にもとづき、送り先リストの作成、営業文面の作成、問い合わせフォームへの送信、送信結果一覧の作成を行います。送信は、お客さまの会社名・連絡先を送り主として行います。</li>
+      <li><b>成果の保証</b>　送信後の返信・問い合わせ・商談・成約などの成果は保証いたしません。</li>
+      <li><b>送信できない場合</b>　送信先のフォームの仕様変更、画像認証、障害、営業お断りの記載などにより送信できない先があります。送信できなかった分は請求いたしません。</li>
+      <li><b>文面の内容</b>　文面の内容・表現の最終確認と責任はお客さまにあります。当社が作成した文面も、お客さまのご確認をもって送信いたします。法令や公序良俗に反するおそれのある内容、誤解を招く内容、当社が不適切と判断した内容は、お断りまたは途中で送信を止めることがあります。文字数の上限により、内容を変えずに文面を短くして送ることがあります。</li>
+      <li><b>送り先からのご連絡</b>　送り先からの返信・苦情・配信停止のご依頼などはお客さまにご対応いただきます。当社は配信停止の反映など、必要な範囲でご協力いたします。</li>
+      <li><b>料金・お支払い</b>　料金はすべて税別です。初回は前金とし、ご入金の確認後に送信を始めます。送信開始後のキャンセルによる返金はいたしません。送信開始前のキャンセルは、文面づくり等の作業が済んでいる場合、その分を差し引いて返金いたします。</li>
+      <li><b>納期</b>　1日あたりの処理件数は目安です。送信先の状況、天災、通信・システムの障害などにより、遅れることがあります。</li>
+      <li><b>損害の範囲</b>　当社の責めによりお客さまに損害が生じた場合、当社の負担は、そのご依頼で当社が受け取った料金の額を上限とします。間接的な損害・逸失利益については負担いたしません。</li>
+      <li><b>情報の取り扱い</b>　お預かりしたリスト・文面・お客さまの情報は、本サービスの提供のためにのみ使用し、ご依頼の範囲外で第三者に提供いたしません。</li>
+      <li><b>反社会的勢力の排除</b>　お客さまが反社会的勢力に該当する、または関係があると判明した場合は、ご依頼をお断りし、契約を解除いたします。</li>
+      <li><b>その他</b>　本条件は予告なく改定することがあります。本条件は日本法に従い、紛争が生じた場合は札幌地方裁判所を第一審の専属的合意管轄裁判所とします。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <dl>
+      <dt>運営</dt><dd>有限会社小林塾</dd>
+      <dt>所在地</dt><dd>〒064-0811 北海道札幌市中央区南11条西21丁目2番2号</dd>
+      <dt>電話</dt><dd>050-3696-4531</dd>
+      <dt>メール</dt><dd>info@kobayashijuku.co.jp</dd>
+      <dt>料金</dt><dd>表示の料金はすべて税別です。</dd>
+      <dt>グループ</dt><dd><a href="https://drama.lasalle2023.com/?src=eigyo" target="_blank" rel="noopener" style="color:inherit">小林塾 AIショートドラマ制作</a>　／　<a href="https://hoken.lasalle2023.com/?src=eigyo" target="_blank" rel="noopener" style="color:inherit">ラサール＆パートナーズ（保険のご相談）</a></dd>
+    </dl>
+  </div>
+</footer>
+
+<script>
+function copyEl(id,btn){
+  var el=document.getElementById(id),t=el.textContent,orig=btn.textContent;
+  var done=function(){btn.textContent='コピーしました';setTimeout(function(){btn.textContent=orig},1600)};
+  var fb=function(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='選択しました';setTimeout(function(){btn.textContent=orig},1600)};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b){copyEl(b.dataset.copy,b)}});
+
+</script>
+
+</body>
+</html>
