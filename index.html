@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<script>
+/* 2026-11-28 小林さん承認：?src=（どの営業から来たか）をGAの「参照元」に入れる。AIドラマLPと同じ考え方。
+   GAより先に、URLへ utm_source / utm_medium を足す（src はそのまま残す）。 */
+(function(){try{var q=new URLSearchParams(location.search),s=q.get("src");
+ if(s&&!q.get("utm_source")){q.set("utm_source",s);q.set("utm_medium",/^mail/.test(s)?"email":"referral");
+  history.replaceState(null,"",location.pathname+"?"+q.toString()+location.hash);}}catch(e){}})();
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDSKFMW4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
